@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #f2f4f7;
+  --bg-surface: #ffffff;
+  --bg-subtle: #edf1f5;
+  --bg-inset: #f7f9fb;
+
+  --ink-primary: #141c24;
+  --ink-secondary: #4c5a68;
+  --ink-muted: #687786;
+
+  --border-subtle: #dce3ea;
+  --border-strong: #c2cdd8;
+
+  --accent-primary: #184e77;
+  --accent-primary-hover: #133e5f;
+  --accent-soft: #e8f1f8;
+  --accent-border: #b8d3e8;
+
+  --pending-bg: #fef7e6;
+  --pending-surface: #fffbf0;
+  --pending-ink: #854d0e;
+  --pending-border: #edc672;
+
+  --ok-bg: #e9f6ef;
+  --ok-ink: #165b3a;
+  --ok-border: #a8dabf;
+
+  --action-bg: #eef4fa;
+  --action-ink: #154366;
+  --action-border: #9fc2de;
+
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@layer base {
+  html {
+    font-family: 'Golos Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+  }
+}
+
+.font-mono-code {
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.btn-press {
+  transition:
+    transform 150ms var(--ease-out-strong),
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+.btn-press:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover:not(:disabled) {
+    background-color: var(--accent-primary-hover);
+  }
+
+  .btn-secondary:hover:not(:disabled) {
+    background-color: var(--bg-subtle);
+    border-color: var(--border-strong);
+  }
+
+  .row-interactive:hover {
+    background-color: #f8fafc;
+  }
+
+  .row-pending:hover {
+    background-color: #fdf3d7;
+  }
+}
+
+.toast-enter {
+  transition:
+    transform 220ms var(--ease-out-strong),
+    opacity 200ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-press,
+  .toast-enter,
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
